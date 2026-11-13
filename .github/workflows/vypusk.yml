@@ -13,6 +13,7 @@ name: kelevra-vypusk
 # Этот воркфлоу — путь «через GitHub», когда стенд недоступен.
 
 on:
+  workflow_dispatch:
   push:
     tags: ["app-v*"]
 
