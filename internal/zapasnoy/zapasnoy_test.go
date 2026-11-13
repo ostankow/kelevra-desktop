@@ -461,16 +461,16 @@ func TestImenaIzProfilya(t *testing.T) {
 	profil := []byte(`{"dns":{"servers":[
 		{"type":"fakeip","tag":"fakeip"},
 		{"type":"hosts","tag":"svoi-imena","predefined":{
-			"subkv.chickenkiller.com":["77.239.102.44"],
-			"NODE2KV.chickenkiller.com.":"31.77.203.26",
+			"subscription.example.com":["77.239.102.44"],
+			"NODE2.EXAMPLE.COM.":"31.77.203.26",
 			"reklama.example":["0.0.0.0"],
 			"lokalnyy.example":["192.168.1.1","127.0.0.1"]}},
 		{"type":"tcp","tag":"local","server":"1.1.1.1"}]}}`)
 	imena := ImenaIzProfilya(profil)
-	if got := imena["subkv.chickenkiller.com"]; len(got) != 1 || got[0] != "77.239.102.44" {
+	if got := imena["subscription.example.com"]; len(got) != 1 || got[0] != "77.239.102.44" {
 		t.Fatalf("subkv: %v", got)
 	}
-	if got := imena["node2kv.chickenkiller.com"]; len(got) != 1 || got[0] != "31.77.203.26" {
+	if got := imena["node2.example.com"]; len(got) != 1 || got[0] != "31.77.203.26" {
 		t.Fatalf("node2kv (одиночная строка, регистр и точка в конце): %v", got)
 	}
 	if _, est := imena["reklama.example"]; est {

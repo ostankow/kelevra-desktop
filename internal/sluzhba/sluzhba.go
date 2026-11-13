@@ -2962,7 +2962,7 @@ func (s *Sluzhba) podnyatZashchituRaz(ctx context.Context) error {
 		log.Printf("повтор на имени %q не удался: %v", novoe, err)
 	}
 	// Второй такой же отказ, найден 23.08 замером настоящего ядра на боевом
-	// профиле (22 route.rule_set, качаются с subkv.chickenkiller.com
+	// профиле (22 route.rule_set, качаются с vpn.195-10-227-82.sslip.io
 	// detour:"direct" — мимо туннеля). Источник мёртв или молчит, кеш пуст →
 	// ядро НЕ открывает порт вовсе, а падает целиком строкой «initialize
 	// rule-set[N]: initial rule-set: ...». Сперва пробуем встроенный комплект

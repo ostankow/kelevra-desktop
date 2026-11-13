@@ -99,9 +99,10 @@ func TestEtoDomashniyShlyuzNeSporitOZapisi(t *testing.T) {
 func TestZahodSoShlyuzomNeSprashivaetDns(t *testing.T) {
 	sprosili := false
 	a := &Avtorezhim{
-		Dns:            zondDns{doma: true, sprosili: &sprosili},
-		Trafik:         zondTrafika{proshel: true},
-		Zadvizhka:      NovayaZadvizhka(Neizvestno),
+		DomashnieShlyuzy: []string{"80:af:ca:82:17:91"},
+		Dns:              zondDns{doma: true, sprosili: &sprosili},
+		Trafik:           zondTrafika{proshel: true},
+		Zadvizhka:        NovayaZadvizhka(Neizvestno),
 		MakiShlyuzovFunc: func() ([]string, error) { return []string{"80:af:ca:82:17:91"}, nil },
 	}
 	n, _, sost := a.Zahod(context.Background(), true, true)
@@ -119,8 +120,8 @@ func TestZahodSoShlyuzomNeSprashivaetDns(t *testing.T) {
 func TestZahodBezShlyuzaPadaetNaDns(t *testing.T) {
 	sprosili := false
 	a := &Avtorezhim{
-		Dns:            zondDns{doma: false, sprosili: &sprosili},
-		Zadvizhka:      NovayaZadvizhka(Neizvestno),
+		Dns:              zondDns{doma: false, sprosili: &sprosili},
+		Zadvizhka:        NovayaZadvizhka(Neizvestno),
 		MakiShlyuzovFunc: func() ([]string, error) { return nil, errors.New("ARP пуст") },
 	}
 	n, _, sost := a.Zahod(context.Background(), true, true)
@@ -175,8 +176,8 @@ func TestDomashniyShlyuzOpoznayotsyaNaLyubomMeste(t *testing.T) {
 	dom := "80:af:ca:82:17:91"
 
 	for _, sluchay := range []struct {
-		imya string
-		maki []string
+		imya  string
+		maki  []string
 		hochu bool
 	}{
 		{"домашний первым", []string{dom, radmin}, true},
@@ -197,8 +198,9 @@ func TestDomashniyShlyuzOpoznayotsyaNaLyubomMeste(t *testing.T) {
 func TestZahodVidytDomashniyShlyuzZaChuzhim(t *testing.T) {
 	sprosili := false
 	a := &Avtorezhim{
-		Dns:       zondDns{doma: false, sprosili: &sprosili},
-		Zadvizhka: NovayaZadvizhka(Neizvestno),
+		DomashnieShlyuzy: []string{"80:af:ca:82:17:91"},
+		Dns:              zondDns{doma: false, sprosili: &sprosili},
+		Zadvizhka:        NovayaZadvizhka(Neizvestno),
 		MakiShlyuzovFunc: func() ([]string, error) {
 			// Порядок ровно как у Windows на машине человека 09.09.
 			return []string{"02:00:00:00:51:00", "80:af:ca:82:17:91"}, nil

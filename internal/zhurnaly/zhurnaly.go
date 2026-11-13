@@ -316,7 +316,7 @@ type otvetServera struct {
 // Otpravshchik — вся суточная отправка целиком. Поля-пути внедряемые, чтобы
 // стенд гонял её на своих файлах и своём сервере, а не на живой папке.
 type Otpravshchik struct {
-	Adres    string // куда POST-ить, например https://subkv.chickenkiller.com/logs
+	Adres    string // куда POST-ить, например https://vpn.195-10-227-82.sslip.io/logs
 	HTTP     *http.Client
 	DeviceID string
 	Versiya  string

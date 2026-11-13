@@ -225,9 +225,9 @@ func TestRazobratSsylku(t *testing.T) {
 		vvod, adres, hvost string
 		ok                 bool
 	}{
-		{"https://node2kv.chickenkiller.com/u/AbC_123-xyz", "https://node2kv.chickenkiller.com/u/AbC_123-xyz", "AbC_123-xyz", true},
-		{"  https://subkv.chickenkiller.com/k/KOD12345/  ", "https://subkv.chickenkiller.com/k/KOD12345", "KOD12345", true},
-		{"https://node2kv.chickenkiller.com/u/klyuch99/info?device=x", "https://node2kv.chickenkiller.com/u/klyuch99", "klyuch99", true},
+		{"https://vpn.195-10-227-82.sslip.io/u/AbC_123-xyz", "https://vpn.195-10-227-82.sslip.io/u/AbC_123-xyz", "AbC_123-xyz", true},
+		{"  https://vpn.195-10-227-82.sslip.io/k/KOD12345/  ", "https://vpn.195-10-227-82.sslip.io/k/KOD12345", "KOD12345", true},
+		{"https://vpn.195-10-227-82.sslip.io/u/klyuch99/info?device=x", "https://vpn.195-10-227-82.sslip.io/u/klyuch99", "klyuch99", true},
 		{"VS4EMH9PQUMX", "", "", false},
 		{"https://example.com/panel/", "", "", false},
 	}

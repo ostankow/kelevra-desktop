@@ -30,14 +30,14 @@ import (
 )
 
 // Host — сервер подписок Kelevra.
-const Host = "subkv.chickenkiller.com"
+const Host = "vpn.195-10-227-82.sslip.io"
 
 // Puti — известные префиксы кода доступа, в порядке предпочтения.
 var Puti = []string{"k", "s"}
 
 // Dveri — адреса выдачи «из коробки», в том же порядке, что dveri.json у телефона:
 // старый сервер семьи и выдача своей сети (мозг). Сервер может назвать свои в /info.
-var Dveri = []string{"subkv.chickenkiller.com", "node2kv.chickenkiller.com"}
+var Dveri = []string{"vpn.195-10-227-82.sslip.io"}
 
 // Versiya подставляется при сборке (-ldflags "-X ...Versiya=…").
 var Versiya = "0.1.0-rabota"

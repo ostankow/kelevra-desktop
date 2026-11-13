@@ -28,9 +28,7 @@ var slovaSvoegoAdaptera = []string{"wireguard", "wintun", "sing-box", "tun"}
 // проводной сегмент с другим шлюзом — обычные вещи, и каждая из них не повод
 // выпускать новую версию. Список переопределяется полем
 // [Avtorezhim.DomashnieShlyuzy].
-var DomashnieShlyuzyPoUmolchaniyu = []string{
-	"80:af:ca:82:17:91",
-}
+var DomashnieShlyuzyPoUmolchaniyu = []string{}
 
 // EtoDomashniyShlyuz — совпадает ли номер шлюза с одним из домашних.
 //

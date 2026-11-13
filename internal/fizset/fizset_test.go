@@ -18,17 +18,17 @@ const konfigNouta = `{
  "dns": {"servers": [
   {"type": "local", "tag": "local"},
   {"type": "hosts", "tag": "svoi-imena", "predefined": {
-    "node2kv.chickenkiller.com": ["203.0.113.10", "2001:db8::10"],
-    "nodekv.chickenkiller.com": "198.51.100.20"
+    "node2.example.com": ["203.0.113.10", "2001:db8::10"],
+    "node1.example.com": "198.51.100.20"
   }}
  ]},
  "outbounds": [
   {"type": "selector", "tag": "Соединение", "outbounds": ["Нидерланды", "Финляндия", "Комната"]},
   {"type": "direct", "tag": "direct"},
-  {"type": "vless", "tag": "Финляндия · XHTTP", "server": "node2kv.chickenkiller.com", "server_port": 2053},
-  {"type": "vless", "tag": "Финляндия · Vision", "server": "node2kv.chickenkiller.com", "server_port": 443},
-  {"type": "hysteria2", "tag": "Финляндия · Hysteria2", "server": "node2kv.chickenkiller.com", "server_port": 8443},
-  {"type": "vless", "tag": "Нидерланды · XHTTP", "server": "nodekv.chickenkiller.com", "server_port": 2083},
+  {"type": "vless", "tag": "Финляндия · XHTTP", "server": "node2.example.com", "server_port": 2053},
+  {"type": "vless", "tag": "Финляндия · Vision", "server": "node2.example.com", "server_port": 443},
+  {"type": "hysteria2", "tag": "Финляндия · Hysteria2", "server": "node2.example.com", "server_port": 8443},
+  {"type": "vless", "tag": "Нидерланды · XHTTP", "server": "node1.example.com", "server_port": 2083},
   {"type": "vless", "tag": "Без адреса", "server": "neizvestnyy.example", "server_port": 443},
   {"type": "trojan", "tag": "По адресу", "server": "192.0.2.7"},
   {"type": "socks", "tag": "Комната", "server": "127.0.0.1", "server_port": 8808}

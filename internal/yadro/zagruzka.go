@@ -28,7 +28,7 @@ import (
 // единственный core-релиз (03.08) провалился на 31-е место — при per_page=20
 // приложение переставало его видеть и отвечало «в сборках ядра нет файла».
 // Замер 25.08: окно 20 → ядро НЕ найдено, окно 100 → core-v1.14.0-beta.4-1.
-const Relizy = "https://api.github.com/repos/HRYNdev/kelevra-desktop/releases?per_page=100"
+const Relizy = "https://api.github.com/repos/ostankow/kelevra-desktop/releases?per_page=100"
 
 // ImyaArhiva — ассет под текущую систему.
 func ImyaArhiva() string {

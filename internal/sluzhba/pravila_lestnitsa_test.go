@@ -15,7 +15,7 @@ import (
 // route.rule_set недоступен (замер живьём 23.08, см. комментарий в
 // PodnyatZashchitu). Ловится по strings.Contains(err.Error(), "initialize
 // rule-set"), поэтому важна только эта подстрока, а не текст целиком.
-const oshibkaIstochnikaPravil = `initialize rule-set[11]: initial rule-set: cloudflare: Get "https://subkv.chickenkiller.com/rules/cloudflare.srs": connect: connection refused`
+const oshibkaIstochnikaPravil = `initialize rule-set[11]: initial rule-set: cloudflare: Get "https://vpn.195-10-227-82.sslip.io/rules/cloudflare.srs": connect: connection refused`
 
 // dnsFunc — DnsProver из голой функции: удобно завести подставной зонд
 // одной строкой, не заводя именованный тип.

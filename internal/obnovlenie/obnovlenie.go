@@ -36,7 +36,7 @@ import (
 // При окне в 20 и 31 app-релизе самый свежий рискует вовсе выпасть за
 // границу страницы — тогда клиент слышит «обновлений нет» уже навсегда,
 // сколько бы ни спрашивал.
-const SpisokReliza = "https://api.github.com/repos/HRYNdev/kelevra-desktop/releases?per_page=100"
+const SpisokReliza = "https://api.github.com/repos/ostankow/kelevra-desktop/releases?per_page=100"
 
 // PrefiksPrilozheniya — метка релизов самого приложения.
 const PrefiksPrilozheniya = "app-v"

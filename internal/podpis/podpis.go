@@ -28,7 +28,7 @@ import (
 // var, а не const: стендовая сборка подменяет его своим тестовым ключом через
 // -ldflags "-X github.com/HRYNdev/kelevra-desktop/internal/podpis.KlyuchHex=...".
 // У выпускной сборки значение ниже.
-var KlyuchHex = "f31f77c374013c6bdc4548896672868722a1ffb611d86604d78a4bb37d8753d1"
+var KlyuchHex = "9ee33d463e10e7b2039df9a9b540a50512328b87c3cf671de0ce7d458a5a8bb6"
 
 // SufiksFayla — расширение файла подписи рядом с выпускным файлом.
 const SufiksFayla = ".sig"

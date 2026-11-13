@@ -26,7 +26,7 @@ on:
       patch_ref:
         description: "Коммит kelevra-box с патчем core-xhttp (SHA, совместимый с тегом выше)"
         required: false
-        default: "63e4a97222417daa842ca5c0fc792865872ab2e0"
+        default: "79ca981e0df59e9e83fc10d5f1e4b9c7abb6f045"
       vypustit:
         description: "Выложить релиз core-* (иначе только сборка и проверки)"
         type: boolean
@@ -44,7 +44,7 @@ env:
   # кладёт второй архив под тот же тег. Клиент сравнивает теги по версии
   # (internal/yadro/versiya_sborki.go): core-v<semver>-<прогон>.<повтор>.
   TEG_YADRA: core-${{ github.event.inputs.core_ref || 'v1.14.1' }}-${{ github.run_number }}.${{ github.run_attempt }}
-  PATCH_REF: ${{ github.event.inputs.patch_ref || '63e4a97222417daa842ca5c0fc792865872ab2e0' }}
+  PATCH_REF: ${{ github.event.inputs.patch_ref || '79ca981e0df59e9e83fc10d5f1e4b9c7abb6f045' }}
 
 jobs:
   build:
@@ -71,7 +71,7 @@ jobs:
 
       - uses: actions/checkout@v5
         with:
-          repository: HRYNdev/kelevra-box
+          repository: ostankow/kelevra-box
           ref: ${{ env.PATCH_REF }}
           path: app
           sparse-checkout: core-xhttp

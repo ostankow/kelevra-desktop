@@ -2,7 +2,7 @@
 // (route.rule_set) — на случай, если их живой источник недоступен.
 //
 // Зачем он нужен. Боевой профиль несёт 22 route.rule_set (тип remote), все
-// качаются с https://subkv.chickenkiller.com/rules/<tag>.srs мимо туннеля
+// качаются с https://vpn.195-10-227-82.sslip.io/rules/<tag>.srs мимо туннеля
 // (http_client.detour:"direct"). Если источник недоступен и локальный кеш
 // пуст, ядро падает целиком (см. internal/sluzhba.go, ветка «initialize
 // rule-set»). До 0.6.11 подстраховкой было internal/konfig.Vybor.BezSetevyhPravil

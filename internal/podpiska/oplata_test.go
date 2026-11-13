@@ -141,11 +141,11 @@ func TestSostoyanieSrokaIShag(t *testing.T) {
 func TestBazaOplaty(t *testing.T) {
 	k := &Klient{}
 	for _, c := range []struct{ adres, kod, want string }{
-		{"https://subkv.chickenkiller.com/k/ABCD-12", "", "https://subkv.chickenkiller.com/k/ABCD-12"},
-		{"https://node2kv.chickenkiller.com/u/klyuch_1234/", "", "https://node2kv.chickenkiller.com/u/klyuch_1234"},
-		{"https://subkv.chickenkiller.com/s/ABCD", "", "https://subkv.chickenkiller.com/k/ABCD"},
-		{"https://subkv.chickenkiller.com/x/ABCD", "", ""},
-		{"", "AB CD", "https://subkv.chickenkiller.com/k/ABCD"},
+		{"https://vpn.195-10-227-82.sslip.io/k/ABCD-12", "", "https://vpn.195-10-227-82.sslip.io/k/ABCD-12"},
+		{"https://vpn.195-10-227-82.sslip.io/u/klyuch_1234/", "", "https://vpn.195-10-227-82.sslip.io/u/klyuch_1234"},
+		{"https://vpn.195-10-227-82.sslip.io/s/ABCD", "", "https://vpn.195-10-227-82.sslip.io/k/ABCD"},
+		{"https://vpn.195-10-227-82.sslip.io/x/ABCD", "", ""},
+		{"", "AB CD", "https://vpn.195-10-227-82.sslip.io/k/ABCD"},
 		{"", "", ""},
 	} {
 		if g := k.BazaOplaty(c.adres, c.kod); g != c.want {

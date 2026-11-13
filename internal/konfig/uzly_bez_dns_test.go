@@ -45,12 +45,12 @@ func vyhodyPoTegu(t *testing.T, gotovyy []byte) map[string]map[string]any {
 }
 
 var vyhodyUzlov = []map[string]any{
-	{"type": "vless", "tag": "Финляндия · XHTTP", "server": "node2kv.chickenkiller.com", "server_port": 2053, "uuid": "00000000-0000-0000-0000-000000000001"},
-	{"type": "hysteria2", "tag": "Финляндия · Hysteria2", "server": "Node2KV.chickenkiller.com.", "server_port": 8443, "password": "p", "tls": map[string]any{"enabled": true, "server_name": "node2kv.chickenkiller.com"}},
+	{"type": "vless", "tag": "Финляндия · XHTTP", "server": "node2.example.com", "server_port": 2053, "uuid": "00000000-0000-0000-0000-000000000001"},
+	{"type": "hysteria2", "tag": "Финляндия · Hysteria2", "server": "NODE2.EXAMPLE.COM.", "server_port": 8443, "password": "p", "tls": map[string]any{"enabled": true, "server_name": "node2.example.com"}},
 	{"type": "vless", "tag": "Чужое имя", "server": "drugoy.example", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000002"},
 	{"type": "vless", "tag": "По адресу", "server": "203.0.113.9", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000003"},
-	{"type": "vless", "tag": "Свой резолвер", "server": "node2kv.chickenkiller.com", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000004", "domain_resolver": "local"},
-	{"type": "vless", "tag": "Через посредника", "server": "node2kv.chickenkiller.com", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000005", "detour": "direct"},
+	{"type": "vless", "tag": "Свой резолвер", "server": "node2.example.com", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000004", "domain_resolver": "local"},
+	{"type": "vless", "tag": "Через посредника", "server": "node2.example.com", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000005", "detour": "direct"},
 	{"type": "vless", "tag": "Заблокированное", "server": "blok.example", "server_port": 443, "uuid": "00000000-0000-0000-0000-000000000006"},
 }
 
@@ -58,7 +58,7 @@ var vyhodyUzlov = []map[string]any{
 // имя не из hosts, адрес, свой резолвер, detour, запись-блокировка — как было.
 func TestUzlyBezDnsSvoiImena(t *testing.T) {
 	hosts := []any{svoiImena(map[string]any{
-		"node2kv.chickenkiller.com": []any{"203.0.113.10", "2001:db8::10"},
+		"node2.example.com": []any{"203.0.113.10", "2001:db8::10"},
 		"blok.example":              "0.0.0.0",
 	})}
 	gotovyy, k, err := Prigotovit(profilSvoiImena(t, hosts, vyhodyUzlov...), Vybor{})
@@ -111,7 +111,7 @@ func TestUzlyBezDnsNetSvoihImen(t *testing.T) {
 
 // Имя узла не в hosts (там другие имена) — выход как был.
 func TestUzlyBezDnsImyaNeVHosts(t *testing.T) {
-	hosts := []any{svoiImena(map[string]any{"subkv.chickenkiller.com": "203.0.113.11"})}
+	hosts := []any{svoiImena(map[string]any{"subscription.example.com": "203.0.113.11"})}
 	gotovyy, k, err := Prigotovit(profilSvoiImena(t, hosts, vyhodyUzlov[0]), Vybor{})
 	if err != nil {
 		t.Fatal(err)
@@ -129,8 +129,8 @@ func TestUzlyBezDnsImyaNeVHosts(t *testing.T) {
 func TestUzlyBezDnsDvaHosts(t *testing.T) {
 	hosts := []any{
 		map[string]any{"type": "hosts", "tag": "drugie", "predefined": map[string]any{
-			"node2kv.chickenkiller.com": "198.51.100.1", "drugoy.example": "198.51.100.2"}},
-		svoiImena(map[string]any{"node2kv.chickenkiller.com": "203.0.113.10"}),
+			"node2.example.com": "198.51.100.1", "drugoy.example": "198.51.100.2"}},
+		svoiImena(map[string]any{"node2.example.com": "203.0.113.10"}),
 	}
 	gotovyy, _, err := Prigotovit(profilSvoiImena(t, hosts, vyhodyUzlov[0], vyhodyUzlov[2]), Vybor{})
 	if err != nil {
@@ -149,7 +149,7 @@ func TestUzlyBezDnsYadroPrinimaet(t *testing.T) {
 	if bin == "" {
 		t.Skipf("настоящего ядра рядом нет — щуп пропущен. Искал: %s", mestaPoiskaYadra())
 	}
-	hosts := []any{svoiImena(map[string]any{"node2kv.chickenkiller.com": []any{"203.0.113.10"}})}
+	hosts := []any{svoiImena(map[string]any{"node2.example.com": []any{"203.0.113.10"}})}
 	gotovyy, k, err := Prigotovit(profilSvoiImena(t, hosts, vyhodyUzlov[0], vyhodyUzlov[1]), Vybor{})
 	if err != nil || k.UzlovBezDns != 2 {
 		t.Fatalf("Prigotovit: %v, узлов без DNS %d", err, k.UzlovBezDns)
