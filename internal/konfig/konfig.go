@@ -159,6 +159,8 @@ var androidPolyaTun = []string{"exclude_package", "include_package", "platform"}
 // (0.6.77): они выбирали ступень ниже туннеля, а ступени ниже нет. Права
 // проверяет подъём связи, занятое устройство — тоже он (sluzhba).
 type Vybor struct {
+	PolnyyVPN           bool
+	PryamyePrilozheniya []string
 	// TunImya — под каким именем поднимать сетевой адаптер туннеля
 	// (interface_name у tun-входа) ВМЕСТО имени из профиля. Пусто — имя из
 	// профиля, как было всегда.
@@ -415,6 +417,12 @@ func Prigotovit(syroy []byte, v Vybor) ([]byte, Kartina, error) {
 	// Теги входов — из уже отфильтрованного списка: правило не должно
 	// ссылаться на вход, которого в итоговом конфиге больше нет (та же беда,
 	// что чинит pochistitPravila выше).
+	if v.PolnyyVPN {
+		if err := polnyyVPN(d); err != nil {
+			return nil, k, err
+		}
+		k.Zametka = "Весь интернет через VPN, кроме выбранных программ и локальной сети."
+	}
 	dobavitPravilomRezhimQuic(d, tegiVhodov(ostavshiesya))
 	// Локальная сеть — ПОСЛЕ правила про QUIC, чтобы встать перед ним:
 	// оба правила вставляются сразу за ведущими sniff/hijack-dns, и первым
@@ -422,6 +430,7 @@ func Prigotovit(syroy []byte, v Vybor) ([]byte, Kartina, error) {
 	// именно такой: домашний NAS на udp/443 не должен попасть под срез QUIC,
 	// а срез QUIC про локальную сеть ничего не знает.
 	dobavitPravilomLokalnayaSetNapryamuyu(d)
+	pryamyePrilozheniya(d, v.PryamyePrilozheniya)
 	// DNS правим ПОСЛЕДНИМ шагом, после лестницы правил: BezSetevyhPravil
 	// сама выбрасывает из dns.rules всё, что ссылается на rule_set (а
 	// правило про fakeip в боевом профиле — именно такое), и решать про

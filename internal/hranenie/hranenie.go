@@ -142,10 +142,12 @@ func PutYadra() string {
 
 // Nastroyki — то немногое, что приложение помнит между запусками.
 type Nastroyki struct {
-	Kod           string `json:"kod"`           // код доступа
-	DeviceID      string `json:"device_id"`     // постоянный идентификатор устройства
-	Avtopodklyuch bool   `json:"avtopodklyuch"` // подключаться сразу при запуске
-	ObnovlyatMin  int    `json:"obnovlyat_min"` // как часто перекачивать профиль, минут
+	PolnyyVPN           bool     `json:"polnyy_vpn,omitempty"`
+	PryamyePrilozheniya []string `json:"pryamye_prilozheniya,omitempty"`
+	Kod                 string   `json:"kod"`           // код доступа
+	DeviceID            string   `json:"device_id"`     // постоянный идентификатор устройства
+	Avtopodklyuch       bool     `json:"avtopodklyuch"` // подключаться сразу при запуске
+	ObnovlyatMin        int      `json:"obnovlyat_min"` // как часто перекачивать профиль, минут
 	// Avtorezhim — переключать защиту самому по смене сети (дома/не дома).
 	// По умолчанию выключен: авторежим сам дёргает VPN пользователя, включать
 	// это молча за него нельзя — отсутствующее поле в старом файле настроек

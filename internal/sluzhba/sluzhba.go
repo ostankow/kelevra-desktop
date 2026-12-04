@@ -55,9 +55,10 @@ var oblik embed.FS
 
 // Sluzhba — приложение целиком, без оболочки окна.
 type Sluzhba struct {
-	Nastroyki *hranenie.Nastroyki
-	Yadro     *yadro.Yadro
-	Podpiska  *podpiska.Klient
+	marshrutZamok sync.RWMutex
+	Nastroyki     *hranenie.Nastroyki
+	Yadro         *yadro.Yadro
+	Podpiska      *podpiska.Klient
 
 	// vyhod — как эта копия уходит, уступив место (обновление, новая копия).
 	// По умолчанию os.Exit(0); на стенде подменяется, иначе тест убил бы сам
@@ -595,6 +596,10 @@ func (s *Sluzhba) perestroit(dop konfig.Vybor) error {
 // записи на диск (perestroit пишет; сверка «нужен ли перезапуск» и проверка
 // ядром — perezapusk_yadra.go — только смотрят).
 func (s *Sluzhba) sobratKonfig(dop konfig.Vybor) ([]byte, konfig.Kartina, error) {
+	s.marshrutZamok.RLock()
+	dop.PolnyyVPN = s.Nastroyki.PolnyyVPN
+	dop.PryamyePrilozheniya = append([]string(nil), s.Nastroyki.PryamyePrilozheniya...)
+	s.marshrutZamok.RUnlock()
 	dop.ClashSekret = sekretClash()
 	if dop.VhodSluzhby == nil {
 		dop.VhodSluzhby = vhodSluzhbyDlyaSborki()
@@ -738,6 +743,7 @@ func (s *Sluzhba) Obsluzhit() http.Handler {
 	// подтверждений») ведут туда же — их могут звать окна старых версий.
 	m.HandleFunc(pref+"/api/dat_prava", s.datPrava)
 	m.HandleFunc(pref+"/api/polnaya_zashchita", s.datPrava)
+	m.HandleFunc(pref+"/api/marshrut", s.marshrutRuchka)
 	m.HandleFunc(pref+"/api/avtozapusk", s.avtozapuskRuchka)
 	m.HandleFunc(pref+"/api/avtorezhim", s.avtorezhimRuchka)
 	m.HandleFunc(pref+"/api/sluzhba_postavit", s.datPrava)

@@ -1094,6 +1094,16 @@
     font-family:"Montserrat", -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size:17px; margin:0; font-weight:650;
   }
+
+  #karta-marshrut select { font:inherit; color:var(--tekst); background:var(--fon2); border:1px solid var(--gran); border-radius:var(--r-s); padding:10px; }
+  #karta-marshrut label { display:block; font-size:13px; color:var(--tihiy); }
+  #karta-marshrut h3 { margin:20px 0 8px; font-size:16px; }
+  #karta-marshrut ul { padding:0; list-style:none; }
+  #karta-marshrut li { display:flex; align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--gran); }
+  #karta-marshrut li span { flex:1; min-width:0; font-size:13px; }
+  #karta-marshrut li button { background:var(--karta-verh); color:var(--tekst); padding:7px 10px; font-size:12px; }
+  #prilozhenie-dobavit { width:100%; padding:11px; background:var(--akcent); color:var(--akcent-tem); font-weight:600; }
+  #prilozhenie-dobavit:disabled { opacity:.5; }
 </style>
 </head>
 <body>
@@ -1476,6 +1486,26 @@
           </button>
         </div>
         <div class="beda" id="beda-avtozapusk"></div>
+      </div>
+
+      <div class="zagolovok-bloka">Маршрутизация</div>
+      <div class="karta" id="karta-marshrut">
+        <div class="perekl-ryad">
+          <span class="perekl-tekst">Выборочное туннелирование
+            <span class="podpis" id="marshrut-podpis">Выбранные сервисы через VPN, остальное напрямую.</span>
+          </span>
+          <button class="perekl" id="perekl-vyborochnoe" type="button" role="switch" aria-label="Выборочное туннелирование" aria-checked="true"><span class="knob"></span></button>
+        </div>
+        <h3>Программы без VPN</h3>
+        <p class="podpis">Всегда подключаются напрямую, независимо от режима туннелирования.</p>
+        <label for="prilozhenie-spisok">Установленная программа</label>
+        <select id="prilozhenie-spisok" style="width:100%;margin:8px 0"><option value="">Выберите программу</option></select>
+        <label for="prilozhenie-put">Полный путь к файлу .exe</label>
+        <input id="prilozhenie-put" type="text" autocomplete="off" placeholder="C:\Program Files\Программа\app.exe" style="width:100%;box-sizing:border-box;margin:8px 0">
+        <button id="prilozhenie-dobavit" type="button">Добавить программу</button>
+        <ul id="prilozheniya-pryamo"></ul>
+        <p class="podpis">Если программы нет в списке, укажите путь к её .exe. Для приложений с отдельными вспомогательными процессами их тоже нужно добавить. Изменения применятся при следующем подключении.</p>
+        <div id="beda-marshrut" class="beda" role="status"></div>
       </div>
 
       <!-- Рубрика «Приложение» — про саму программу: её версию и её журнал.
@@ -3201,6 +3231,28 @@ setInterval(() => {
 obnovit();
 obnovitUzly();
 setInterval(() => { obnovit(); obnovitUzly(); }, 2000);
+
+// Persisted independently of the server subscription. Build applies on next connection.
+let marshrut = {vyborochnoe:true, napryamuyu:[], programmy:[]};
+function pokazatMarshrut() {
+ const toggle=$("perekl-vyborochnoe"); toggle.className="perekl"+(marshrut.vyborochnoe?" vklyuchen":"");
+ toggle.setAttribute("aria-checked",String(marshrut.vyborochnoe));
+ $("marshrut-podpis").textContent=marshrut.vyborochnoe?"Выбранные сервисы через VPN, остальное напрямую.":"Весь интернет через VPN, кроме указанных ниже программ и локальной сети.";
+ const list=$("prilozheniya-pryamo");list.replaceChildren();
+ for(const path of marshrut.napryamuyu){const li=document.createElement("li"),name=document.createElement("span"),remove=document.createElement("button");name.textContent=path;name.style.overflowWrap="anywhere";remove.textContent="Убрать";remove.type="button";remove.setAttribute("aria-label","Убрать "+path);remove.onclick=()=>sohranitMarshrut({...marshrut,napryamuyu:marshrut.napryamuyu.filter(p=>p!==path)});li.append(name," ",remove);list.append(li);}
+ const select=$("prilozhenie-spisok");select.replaceChildren(new Option("Выберите программу", ""));
+ for(const app of marshrut.programmy||[])select.add(new Option(app.imya+" — "+app.put,app.put));
+}
+async function sohranitMarshrut(next){
+ $("perekl-vyborochnoe").disabled=true;$("prilozhenie-dobavit").disabled=true;
+ try{marshrut=await api("marshrut",{vyborochnoe:next.vyborochnoe,napryamuyu:next.napryamuyu});pokazatMarshrut();$("beda-marshrut").textContent="Сохранено. Переподключите VPN для применения.";}
+ catch(e){$("beda-marshrut").textContent=e.message;}
+ finally{$("perekl-vyborochnoe").disabled=false;$("prilozhenie-dobavit").disabled=false;}
+}
+$("perekl-vyborochnoe").onclick=()=>sohranitMarshrut({...marshrut,vyborochnoe:!marshrut.vyborochnoe});
+$("prilozhenie-spisok").onchange=()=>{$("prilozhenie-put").value=$("prilozhenie-spisok").value;};
+$("prilozhenie-dobavit").onclick=()=>{const path=$("prilozhenie-put").value.trim();if(path)sohranitMarshrut({...marshrut,napryamuyu:[...marshrut.napryamuyu,path]});};
+api("marshrut").then(data=>{marshrut=data;pokazatMarshrut();}).catch(e=>{$("beda-marshrut").textContent=e.message;});
 </script>
 </body>
 </html>
