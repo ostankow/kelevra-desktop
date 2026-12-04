@@ -225,6 +225,13 @@ func main() {
 			zapustitZnachok()
 		}
 	}
+	// A manually downloaded newer executable must update the installed service
+	// before opening its UI. Restarting an old service does not replace its file.
+	serviceUpdated, upgradeError := obnovitSluzhbuPriRuchnomZapuske(runtime.GOOS, sluzhbaEst, tiho, smenaPID, papka)
+	if upgradeError != nil {
+		skazat("Kelevra не обновлена", upgradeError.Error())
+		return
+	}
 	// Запись автозапуска — на копию в Program Files, если она там есть
 	// (pochinka_avtozapuska.go). После установки службы выше копия там уже
 	// лежит; окно из «Загрузок» тоже пишет путь Program Files, не свой.
@@ -233,6 +240,11 @@ func main() {
 	// Окно — ВНЕ замка (см. adresKopii): pokazatOkno не возвращается, пока
 	// человек не закроет окно.
 	adres, chuzhaya, itogOkna := adresKopii(papka, putZhurnala, smenaPID, false)
+	if serviceUpdated {
+		// The old window may still be waiting for its own service watchdog.
+		itogOkna = zakrytStaroeOkno()
+		chuzhaya = false
+	}
 	// Место занято живой копией СТАРЕЕ нас — просим её уйти и занимаем сами.
 	//
 	// Иначе человек, запустивший новый файл руками, остаётся со старой
@@ -844,6 +856,11 @@ func postavitSluzhbuIUyti(putZhurnala string) {
 	put, err := os.Executable()
 	if err != nil {
 		umeret(putZhurnala, "Не найден путь к файлу Kelevra", err)
+	}
+	// Re-check after UAC: another installer may have completed meanwhile.
+	if installedVersion := versiyaFayla(vinsluzhba.PutUstanovlennoy()); installedVersion != "" && obnovlenie.Sravnit(installedVersion, podpiska.Versiya) > 0 {
+		log.Printf("installed service file %s is newer than %s; skipping replacement", installedVersion, podpiska.Versiya)
+		return
 	}
 	log.Printf("ставлю службу Windows из %s", put)
 	if err := vinsluzhba.UstanovitPolnostyu(put); err != nil {

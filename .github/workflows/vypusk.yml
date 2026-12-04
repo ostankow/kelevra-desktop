@@ -141,9 +141,13 @@ jobs:
       - name: Подписать Kelevra.exe
         env:
           KELEVRA_SIGN_KEY: ${{ secrets.KELEVRA_SIGN_KEY }}
+          VERSIYA: ${{ steps.versiya.outputs.versiya }}
         run: |
           go run ./cmd/podpisat build/Kelevra.exe Kelevra.exe
           test -s build/Kelevra.exe.sig
+          cp build/Kelevra.exe "build/Kelevra-$VERSIYA.exe"
+          go run ./cmd/podpisat "build/Kelevra-$VERSIYA.exe" "Kelevra-$VERSIYA.exe"
+          test -s "build/Kelevra-$VERSIYA.exe.sig"
 
       # Описание берём из аннотации тега: она пишется человеком в момент
       # выпуска и живёт в git, а не только на странице релиза.
@@ -174,6 +178,8 @@ jobs:
           files: |
             build/Kelevra.exe
             build/Kelevra.exe.sig
+            build/Kelevra-${{ steps.versiya.outputs.versiya }}.exe
+            build/Kelevra-${{ steps.versiya.outputs.versiya }}.exe.sig
           draft: true
           prerelease: ${{ steps.versiya.outputs.predvaritelnyy == 'true' }}
 
