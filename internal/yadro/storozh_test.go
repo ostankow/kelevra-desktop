@@ -112,9 +112,14 @@ func TestSlezhkaOstanovkaNePadenie(t *testing.T) {
 }
 
 func TestSlezhkaSvoyoZavisloGasitsyaDoSobytiya(t *testing.T) {
-	y, padeniya := yadroNaLzhe(t, "zavis", map[string]string{"LZHE_POSLE_MS": "300"})
+	y, padeniya := yadroNaLzhe(t, "zavis", nil)
+	signal := filepath.Join(y.Papka, "hang-after-start")
+	t.Setenv("LZHE_ZAVIS_SIGNAL", signal)
 	y.PorogZavisaniya = 700 * time.Millisecond
 	if err := y.Zapustit(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(signal, []byte("hang"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	pid := y.PID()

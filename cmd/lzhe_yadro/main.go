@@ -193,7 +193,18 @@ func storozh(rezhim string) {
 		fmt.Fprintf(os.Stderr, "FATAL[0000] лже-ядро: падаю с кодом %d\n", kod)
 		os.Exit(kod)
 	case "zavis":
-		time.Sleep(time.Duration(posle) * time.Millisecond)
+		// Tests may signal a hang only after the parent observed a working API.
+		// A fixed 300ms delay races the parent's 300ms startup probe.
+		if signal := os.Getenv("LZHE_ZAVIS_SIGNAL"); signal != "" {
+			for {
+				if _, err := os.Stat(signal); err == nil {
+					break
+				}
+				time.Sleep(10 * time.Millisecond)
+			}
+		} else {
+			time.Sleep(time.Duration(posle) * time.Millisecond)
+		}
 		fmt.Fprintln(os.Stderr, "лже-ядро: зависаю — Clash API молчит, процесс жив")
 		_ = srv.Close()
 	}
