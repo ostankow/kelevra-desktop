@@ -12,11 +12,11 @@
      выглядело другим продуктом (замечание к 0.6.8: единого дизайна между
      телефоном и окном не было). */
   :root {
-    --fon:#111310; --fon2:#0c0e0b; --karta:#191c18; --karta-verh:#21251f;
-    --gran:#2b2f29; --gran2:#3a3f37;
-    --tekst:#f0f1ec; --tihiy:#a5aba3; --slabyy:#71766f;
-    --akcent:#a8cc6b; --akcent-tem:#111310;
-    --zhdem:#e0a34a; --beda:#f08379; --norma:#4fbfa4;
+    --fon:#081018; --fon2:#0b1620; --karta:#121f29; --karta-verh:#192c38;
+    --gran:#2d4251; --gran2:#3d5665;
+    --tekst:#f3f8fc; --tihiy:#a8bac4; --slabyy:#8096a3;
+    --akcent:#63fac9; --akcent-tem:#092b25;
+    --zhdem:#f0b761; --beda:#ff928d; --norma:#70d9a5;
     --shapka:56px; --taby-vysota:66px; --zazor-niz:18px;
     /* --zazor-niz пришёл на место --nizhnyaya:84px. 84px были высотой НИЖНЕЙ
        КНОПКИ, которая жила внизу окна до 21.08; с тех пор кнопкой стал сам
@@ -43,7 +43,7 @@
        слову внутри места хватает с запасом: сердце круга шириной 196-60=136
        против 124px у самого длинного «Подключено» (щуп слова в круге,
        stend/oblik_snimok.py, меряет буквы против самой окружности). */
-    --r-m:18px; --r-s:12px; --krug:196px;
+    --r-m:18px; --r-s:12px;
   }
   /* Шрифт заголовков — тот же файл, что зашит в телефон (app/src/main/res/
      font/), а не системный: конвертирован в woff2 и лежит рядом (oblik/*,
@@ -58,7 +58,7 @@
   * { box-sizing:border-box; }
   html, body { height:100%; }
   body {
-    margin:0; background:var(--fon); color:var(--tekst);
+    margin:0; background:linear-gradient(180deg,var(--karta),var(--fon)); color:var(--tekst);
     font:15px/1.42 "Montserrat", -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing:antialiased; overflow:hidden;
     user-select:none;
@@ -73,7 +73,7 @@
   .shapka {
     position:fixed; top:0; left:0; right:0; height:var(--shapka); z-index:3;
     display:flex; align-items:center; gap:10px; padding:0 18px;
-    background:rgba(17,19,16,.92); backdrop-filter:blur(8px);
+    background:rgba(8,16,24,.92); backdrop-filter:blur(8px);
     border-bottom:1px solid var(--gran);
   }
   .shapka .imya {
@@ -94,8 +94,8 @@
      Десктоп до 29.08 оставался на бирюзе — на неё и пришла жалоба 29.08.
      Токен --norma живёт дальше, но только под техническими пробниками
      (скорость узла), как K.Ok на телефоне. */
-  .chip.rabotaet .tochka { background:var(--akcent); box-shadow:0 0 8px rgba(168,204,107,.18); }
-  .chip.rabotaet { color:var(--akcent); border-color:rgba(168,204,107,.35); }
+  .chip.rabotaet .tochka { background:var(--akcent); box-shadow:0 0 8px rgba(99,250,201,.18); }
+  .chip.rabotaet { color:var(--akcent); border-color:rgba(99,250,201,.35); }
   .chip.podnimaem .tochka { background:var(--zhdem); animation:pulse 1.1s infinite; }
   .chip.podnimaem { color:var(--zhdem); }
   .chip.slomalos .tochka { background:var(--beda); }
@@ -319,93 +319,63 @@
      68px, которых главному экрану не хватало до окна 660 (см. #karta-podpiska
      ниже). Забор (б) в oblik_geometriya.py сторожит остаток: круг→подсказка
      обязан остаться меньше подсказка→карточка. */
+  .vpn-zone { order:-3; text-align:center; }
+  .vpn-stage {
+    --power-size:clamp(140px, 48vw, 184px);
+    --vpn-mint:#63fac9;
+    position:relative; isolation:isolate; display:grid; place-items:center;
+    width:min(308px, 100%); min-height:calc(var(--power-size) + 22px); margin:auto;
+  }
+  .vpn-stage.connected { --power-size:116px; aspect-ratio:1; }
+  .vpn-stage::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(circle, rgb(99 250 201 / .11), transparent 68%);
+  }
+  .vpn-stage.connected::before { background:radial-gradient(circle, rgb(99 250 201 / .23), transparent 68%); }
   .krug-blok {
-    display:flex; flex-direction:column; align-items:center; padding:0;
-    width:100%; background:none; border:0; font:inherit; cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
+    position:relative; display:grid; place-content:center; justify-items:center; gap:7px;
+    width:var(--power-size); height:var(--power-size); padding:0 6px; border-radius:50%;
+    cursor:pointer; font:inherit; font-size:12px; font-weight:650; color:var(--vpn-mint);
+    background:linear-gradient(145deg,#213d42,#111f29); border:2px solid rgb(99 250 201 / .48);
+    box-shadow:0 0 0 10px rgb(99 250 201 / .06),0 8px 26px rgb(99 250 201 / .10);
   }
+  .krug-blok:focus-visible { outline:2px solid var(--vpn-mint); outline-offset:8px; }
   .krug-blok:disabled { cursor:default; }
-  .krug-obertka { position:relative; width:var(--krug); height:var(--krug); }
-  .krug-obertka svg { width:100%; height:100%; overflow:visible; }
-  .krug-fon { fill:none; stroke:var(--gran); }
-  .krug-koltso {
-    fill:none; stroke:var(--slabyy); stroke-linecap:round; transition:stroke .3s;
-    transform-box:fill-box; transform-origin:center;
+  .connected .krug-blok { color:#092b25; background:linear-gradient(145deg,#7dffdc,#36b99a); }
+  .krug-blok.podnimaem { border-color:var(--zhdem); }
+  .krug-blok.slomalos { border-color:var(--beda); }
+  .vpn-power { width:46px; height:46px; }
+  .connected .vpn-power { width:31px; height:31px; }
+  .vpn-devices {
+    position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+    color:var(--vpn-mint);
   }
-  .krug-serdtse {
-    position:absolute; inset:0; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center; padding:0 30px;
+  .vpn-device { opacity:.49; animation:vpn-orbit 3.2s steps(1,end) infinite; animation-delay:var(--delay); }
+  .vpn-device circle { fill:#142b31; stroke:currentColor; stroke-width:1; }
+  .vpn-device path, .vpn-device use {
+    fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round;
   }
-  .krug-slovo {
-    font-family:"Montserrat", -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size:20px; font-weight:650; letter-spacing:.2px;
+  .vpn-device .vpn-spoke { stroke-opacity:.58; }
+  @keyframes vpn-orbit {
+    0% { opacity:1; filter:drop-shadow(0 0 5px rgb(99 250 201 / .65)); }
+    12.5%, 100% { opacity:.49; }
   }
-  /* Слово длиннее девяти букв («подключаюсь») вылезает за окружность буквами
-     по обе стороны. Резать смысл ради вёрстки не хочу, поэтому длинному слову
-     даём кегль поменьше — «защищено» и «отключено» остаются крупными. */
-  .krug-slovo.dlinnoe { font-size:17px; }
-  /* Режим + узел (или, когда служба начнёт его отдавать, транспорт + мс)
-     редко влезает в одну строку — переносим на две, а не режем полезное
-     слово многоточием после первых 15 символов. */
-  .krug-pod {
-    font-size:12.5px; line-height:1.3; color:var(--tihiy); margin-top:6px; max-width:150px;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
-    overflow:hidden; text-overflow:ellipsis;
+  @media (prefers-reduced-motion:reduce) { .vpn-device { animation:none; } }
+  .vpn-status { margin-top:10px; font-size:19px; font-weight:650; }
+  .connected + .vpn-status { color:#63fac9; }
+  .krug-pod { margin-top:3px; color:var(--tihiy); font-size:12px; }
+  .krug-podskazka { order:-2; text-align:center; margin:4px 10px 0; color:var(--tihiy); font-size:12px; }
+  .vpn-traffic {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+    width:min(308px,100%); margin:12px auto 0; text-align:left;
   }
-  /* Подпись под кругом — как KHint на телефоне: капслок, моно, тихий цвет.
-     Единственная строка на экране, которая прямо говорит, что нажатие
-     сделает («нажмите, чтобы включить»). margin-top уменьшен с 16 до 6px, а
-     у карточки подписки ниже, наоборот, увеличен (#karta-podpiska; до 02.09
-     на её месте стояла строка .podpiska с тем же отступом) — раньше обе
-     дистанции получались почти равными (круг→подсказка 28px, подсказка→ключ
-     2px), и подсказка стояла вплотную к «Ключ доступа», читаясь как заголовок
-     к НЕЙ, а не к кругу (диагноз по снимку 4_rabotaet.png, 24.08). Держит
-     stend/oblik_geometriya.py — круг→подсказка обязан быть и ≤24px, и меньше
-     подсказка→ключ. */
-  .krug-podskazka {
-    margin-top:6px; font-family:ui-monospace, Consolas, monospace;
-    font-size:10px; font-weight:500; letter-spacing:1.4px; text-transform:uppercase;
-    color:var(--slabyy); text-align:center;
+  .vpn-traffic-tile {
+    min-width:0; padding:8px 11px; border:1px solid #2d4251; border-radius:14px; background:#121f29;
   }
-
-  /* Медленное, мягкое дыхание — не мигание. Хватает 3-4 секунд на цикл, чтобы
-     глаз не цеплялся («не вырвиглазный»). Раньше дыхание несло ещё и
-     drop-shadow currentColor (неограниченная альфа, до 13px) — яркий цветной
-     ореол вокруг круга, ровно тот неон, что DESIGN_SISTEMY.md §1 запрещает
-     вне очень слабого (альфа ≤0.18). Убран в пользу тонкой обводки — она у
-     круга уже есть (stroke-width 2.5px), дыхание держит только opacity. */
-  @keyframes krug-dyshit {
-    0%, 100% { opacity:.75; }
-    50% { opacity:1; }
-  }
-  @keyframes krug-vrashaetsya { to { transform:rotate(360deg); } }
-
-  /* Кольцо и слово под ним — тот же акцент, что и у KDial на телефоне
-     (Components.kt:77: DialState.On -> colors.Accent). См. объяснение у
-     .chip.rabotaet выше. */
-  .krug-blok.rabotaet .krug-koltso { stroke:var(--akcent); color:var(--akcent);
-    animation:krug-dyshit 3.6s ease-in-out infinite; }
-  .krug-blok.rabotaet .krug-slovo { color:var(--akcent); }
-  .krug-blok.podnimaem .krug-koltso { stroke:var(--zhdem); color:var(--zhdem);
-    stroke-dasharray:34 220; animation:krug-vrashaetsya 2.6s linear infinite; }
-  .krug-blok.podnimaem .krug-slovo { color:var(--zhdem); }
-  .krug-blok.slomalos .krug-koltso { stroke:var(--beda); color:var(--beda);
-    animation:krug-dyshit 2.8s ease-in-out infinite; }
-  .krug-blok.slomalos .krug-slovo { color:var(--beda); }
-  .krug-blok.stoit .krug-koltso { stroke:var(--slabyy); }
-  /* Ожидание дома (ozhidanie_doma, sluzhba.go): защита осознанно не поднята,
-     потому что дома она не нужна — обход уже делает роутер.
-     ЦВЕТ АКЦЕНТНЫЙ, А НЕ «ЖДЁМ». До этой правки круг дома был жёлто-оранжевым
-     (--zhdem, тот же, что у podnimaem), а жёлтый на этом экране означает
-     «внимание, что-то неполно» — тогда как дома всё как раз в порядке.
-     Эталон — телефон: там дома служба поднята, круг в состоянии DialState.On
-     и красится colors.Accent (Components.kt), то есть зелёным. Расхождение
-     видно глазом при сравнении двух окон рядом.
-     Вращения по-прежнему НЕТ: вращение в этом файле означает «идёт работа»,
-     а тут её нет вовсе. Дыхания тоже нет — у .rabotaet оно метит живой
-     трафик, а дома через Kelevra не идёт ни байта. */
-  .krug-blok.ozhidanie .krug-koltso { stroke:var(--akcent); color:var(--akcent); }
-  .krug-blok.ozhidanie .krug-slovo { color:var(--akcent); }
+  .vpn-traffic-title { color:#63fac9; font-size:12px; }
+  .vpn-traffic-rate { color:#f3f8fc; font-size:15px; }
+  .vpn-traffic-total { color:#a8bac4; font-size:12px; }
+  .vpn-zone [hidden] { display:none !important; }
   /* margin 13px, не 2px: слева от текста должен быть тот же отступ, что и у
      карточек/узлов ниже (их padding 13-16px от края .lenta) — раньше «ВЫБОР
      УЗЛА» торчал на 11px левее собственного списка, рваный левый край.
@@ -464,7 +434,7 @@
     position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%;
     background:var(--tihiy); transition:left .15s, background .15s;
   }
-  .perekl.vklyuchen { background:rgba(168,204,107,.32); }
+  .perekl.vklyuchen { background:rgba(99,250,201,.32); }
   .perekl.vklyuchen .knob { left:18px; background:var(--akcent); }
   .perekl.ustarela { background:rgba(224,163,74,.32); }
   .perekl.ustarela .knob { background:var(--zhdem); }
@@ -611,7 +581,7 @@
     transition:border-color .15s, background .15s;
   }
   .uzel:hover:not(:disabled) { background:var(--karta-verh); border-color:var(--gran2); }
-  .uzel.vybran { border-color:rgba(168,204,107,.45); background:rgba(168,204,107,.06); }
+  .uzel.vybran { border-color:rgba(99,250,201,.45); background:rgba(99,250,201,.06); }
   .uzel.vybran .imya { color:var(--akcent); font-weight:600; }
   .uzel .signal { width:8px; height:8px; border-radius:50%; flex:none; background:var(--slabyy); }
   .uzel .signal.bystro { background:var(--norma); }
@@ -671,10 +641,10 @@
      кнопки внизу, чтобы порядок важности остался прежним. */
   .tihaya.zovyot {
     color:var(--akcent); font-weight:600;
-    background:rgba(168,204,107,.07); border-color:rgba(168,204,107,.42);
+    background:rgba(99,250,201,.07); border-color:rgba(99,250,201,.42);
   }
   .tihaya.zovyot:hover:not(:disabled) {
-    background:rgba(168,204,107,.13); border-color:var(--akcent);
+    background:rgba(99,250,201,.13); border-color:var(--akcent);
   }
   /* В настройках .tihaya — пункты списка, а не призыв к действию: ставим их
      по левому краю, чтобы он совпал со строкой тумблера, заголовками блоков и
@@ -973,8 +943,6 @@
      состояниях. Явные order у круга и подсказки нужны только затем, чтобы
      отрицательный order подписи не выкинул её ВЫШЕ круга (у остальных детей
      колонки order:0). */
-  .krug-blok { order:-3; }
-  .krug-podskazka { order:-2; }
   #zametka.pod-krugom {
     order:-1; display:block; margin:8px 13px 0; padding:0;
     border:0; background:none; color:var(--tihiy);
@@ -1161,25 +1129,71 @@
 
   <div id="karta-svyazi" hidden>
     <div id="tab-set">
-      <!-- Круг ЭТО КНОПКА (как на телефоне, KDial в Components.kt): нажатие
-           само включает и выключает защиту, отдельная кнопка внизу не нужна —
-           она дублировала бы круг (спека 0.6.8). -->
-      <button class="krug-blok" id="krug-blok" type="button">
-        <div class="krug-obertka">
-          <svg viewBox="0 0 210 210" aria-hidden="true">
-            <circle class="krug-fon" cx="105" cy="105" r="97" stroke-width="2"/>
-            <circle class="krug-koltso" id="krug-koltso" cx="105" cy="105" r="97" stroke-width="2.5"/>
+      <section class="vpn-zone" aria-label="Подключение VPN">
+        <div class="vpn-stage" id="vpn-stage">
+          <svg class="vpn-devices" id="vpn-devices" viewBox="0 0 308 308" aria-hidden="true" hidden>
+            <defs>
+              <path id="vpn-phone" d="M-5-10h10q2 0 2 2v16q0 2-2 2h-10q-2 0-2-2v-16q0-2 2-2z M-2 7h4" />
+              <path id="vpn-tablet" d="M-8-10h16q2 0 2 2v16q0 2-2 2h-16q-2 0-2-2v-16q0-2 2-2z M-2 7h4" />
+              <path id="vpn-monitor" d="M-11-8h22v14h-22z M0 6v4 M-5 10h10" />
+              <path id="vpn-laptop" d="M-9-8h18v13h-18z M-9 5l-3 5h24l-3-5" />
+            </defs>
+            <g class="vpn-device" style="--delay:0.0s">
+              <path class="vpn-spoke" d="M154.0 80.0 L154.0 48.0" />
+              <g transform="translate(154.0 26.0)"><circle r="19"/><use href="#vpn-monitor" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:0.4s">
+              <path class="vpn-spoke" d="M206.3 101.7 L229.0 79.0" />
+              <g transform="translate(244.5 63.5)"><circle r="19"/><use href="#vpn-phone" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:0.8s">
+              <path class="vpn-spoke" d="M228.0 154.0 L260.0 154.0" />
+              <g transform="translate(282.0 154.0)"><circle r="19"/><use href="#vpn-tablet" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:1.2s">
+              <path class="vpn-spoke" d="M206.3 206.3 L229.0 229.0" />
+              <g transform="translate(244.5 244.5)"><circle r="19"/><use href="#vpn-phone" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:1.6s">
+              <path class="vpn-spoke" d="M154.0 228.0 L154.0 260.0" />
+              <g transform="translate(154.0 282.0)"><circle r="19"/><use href="#vpn-laptop" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:2.0s">
+              <path class="vpn-spoke" d="M101.7 206.3 L79.0 229.0" />
+              <g transform="translate(63.5 244.5)"><circle r="19"/><use href="#vpn-phone" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:2.4s">
+              <path class="vpn-spoke" d="M80.0 154.0 L48.0 154.0" />
+              <g transform="translate(26.0 154.0)"><circle r="19"/><use href="#vpn-tablet" /></g>
+            </g>
+            <g class="vpn-device" style="--delay:2.8s">
+              <path class="vpn-spoke" d="M101.7 101.7 L79.0 79.0" />
+              <g transform="translate(63.5 63.5)"><circle r="19"/><use href="#vpn-phone" /></g>
+            </g>
           </svg>
-          <div class="krug-serdtse">
-            <div class="krug-slovo" id="zvanie">отключено</div>
-            <!-- Транспорт (xhttp · 63 мс) — прямое требование спеки 04.08. Служба
-                 его пока не отдаёт (internal/sluzhba/sluzhba.go), поэтому строка
-                 показывает то, что ЕСТЬ: режим + текущий узел. Поле готово принять
-                 транспорт, как только он появится в otvetSostoyaniya. -->
-            <div class="krug-pod" id="podzagolovok">трафик идёт напрямую</div>
+          <button class="krug-blok" id="krug-blok" type="button" aria-label="Подключить VPN">
+            <svg class="vpn-power" viewBox="0 0 48 48" fill="none" stroke="currentColor"
+                 stroke-width="4" stroke-linecap="round" aria-hidden="true">
+              <path d="M24 7v17M15 13a16 16 0 1 0 18 0"/>
+            </svg>
+            <span id="vpn-action">Подключить</span>
+          </button>
+        </div>
+        <div class="vpn-status" id="zvanie" role="status" hidden></div>
+        <div class="krug-pod" id="podzagolovok" hidden></div>
+        <div class="vpn-traffic" id="vpn-traffic" hidden>
+          <div class="vpn-traffic-tile">
+            <div class="vpn-traffic-title">↓ Приём</div>
+            <div class="vpn-traffic-rate mono" id="vpn-down-rate">—</div>
+            <div class="vpn-traffic-total" id="vpn-down-total">—</div>
+          </div>
+          <div class="vpn-traffic-tile">
+            <div class="vpn-traffic-title">↑ Передача</div>
+            <div class="vpn-traffic-rate mono" id="vpn-up-rate">—</div>
+            <div class="vpn-traffic-total" id="vpn-up-total">—</div>
           </div>
         </div>
-      </button>
+      </section>
       <!-- Подпись под кругом — KHint на телефоне: говорит прямо, что сделает
            нажатие. Текст зависит от того же состояния, что и сам круг. -->
       <div class="krug-podskazka" id="podskazka">нажмите, чтобы включить</div>
@@ -2396,9 +2410,18 @@ async function obnovit() {
       : netPrav ? "Не подключено"
       : otkaz ? "Нет подключения"
       : (podpisi[s.sost] || s.sost);
-  $("zvanie").textContent = zvanie;
-  $("zvanie").classList.toggle("dlinnoe", zvanie.length > 9);
+  if ($("zvanie").textContent !== zvanie) $("zvanie").textContent = zvanie;
+  const online = s.sost === "rabotaet" && !s.ozhidanie_doma && deystvieKruga !== "otklyuchaem";
+  const action = s.sost === "rabotaet" || s.ozhidanie_doma ? "Отключить" : "Подключить";
+  $("vpn-stage").classList.toggle("connected", online);
+  $("vpn-devices").toggleAttribute("hidden", !online);
+  $("vpn-traffic").hidden = !online;
+  $("vpn-action").textContent = action;
+  $("krug-blok").setAttribute("aria-label", action + " VPN");
+  $("zvanie").hidden = s.sost === "stoit" && !s.ozhidanie_doma && !deystvieKruga && !otkaz && !netPrav;
+  $("podzagolovok").hidden = !online;
   $("podzagolovok").textContent = podzagolovok(s);
+  if (!online) sbrositTrafikKruga();
   // Цвет точки в шапке (.chip.rabotaet/.podnimaem/.slomalos) несёт то же
   // состояние, что раньше повторялось тут же словом, — второй раз то же
   // слово читалось человеком уже в круге ниже (жалоба 24.08: слово «защита»
@@ -3227,6 +3250,57 @@ setInterval(() => {
   oplataTik++;
   if ((oplata.est && oplata.zhdet) || oplataTik % 12 === 0) obnovitOplatu(false);
 }, 5000);
+
+let posledniyTrafikKruga = null;
+let trafikZapros = false;
+let trafikPokoleniye = 0;
+const trafikChislo = new Intl.NumberFormat("ru", {maximumFractionDigits: 1});
+
+function razmerTrafika(n) {
+  const ed = ["Б", "КБ", "МБ", "ГБ", "ТБ"];
+  let i = 0;
+  while (n >= 1000 && i < ed.length - 1) { n /= 1000; i++; }
+  return trafikChislo.format(n) + " " + ed[i];
+}
+
+function sbrositTrafikKruga() {
+  posledniyTrafikKruga = null;
+  trafikPokoleniye++;
+  for (const k of ["down", "up"]) {
+    $("vpn-" + k + "-rate").textContent = "—";
+    $("vpn-" + k + "-total").textContent = "—";
+  }
+}
+
+async function obnovitTrafikKruga() {
+  if ($("vpn-traffic").hidden || document.hidden || vkladkaTek !== "set" || trafikZapros) return;
+  const pokolenie = trafikPokoleniye;
+  trafikZapros = true;
+  try {
+    const t = await api("trafik");
+    if (pokolenie !== trafikPokoleniye || $("vpn-traffic").hidden) return;
+    if (!t || ![t.up, t.down].every(n => Number.isSafeInteger(n) && n >= 0)) {
+      sbrositTrafikKruga();
+      return;
+    }
+    const now = performance.now();
+    const prev = posledniyTrafikKruga;
+    const sek = prev ? (now - prev.now) / 1000 : 0;
+    for (const k of ["down", "up"]) {
+      $("vpn-" + k + "-total").textContent = razmerTrafika(t[k]);
+      $("vpn-" + k + "-rate").textContent = prev && sek > 0 && t[k] >= prev[k]
+        ? razmerTrafika((t[k] - prev[k]) / sek) + "/с" : "—";
+    }
+    posledniyTrafikKruga = {...t, now};
+  } catch {
+    if (pokolenie === trafikPokoleniye) sbrositTrafikKruga();
+  } finally {
+    trafikZapros = false;
+  }
+}
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) sbrositTrafikKruga(); });
+setInterval(obnovitTrafikKruga, 1000);
 
 obnovit();
 obnovitUzly();

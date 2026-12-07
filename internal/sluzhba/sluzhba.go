@@ -730,6 +730,7 @@ func (s *Sluzhba) Obsluzhit() http.Handler {
 	stranicy, _ := fsPodpapki()
 	m.Handle(pref+"/", http.StripPrefix(pref+"/", http.FileServer(http.FS(stranicy))))
 	m.HandleFunc(pref+"/api/sostoyanie", s.sostoyanie)
+	m.HandleFunc(pref+"/api/trafik", s.trafikKruga)
 	m.HandleFunc(pref+"/api/kod", s.kod)
 	m.HandleFunc(pref+"/api/panel", s.panelRuchka)
 	m.HandleFunc(pref+"/api/oplata", s.oplataRuchka)
@@ -3565,6 +3566,21 @@ func (s *Sluzhba) SchitatTrafik(ctx context.Context, shag time.Duration) {
 			s.UchestTrafik()
 		}
 	}
+}
+
+// trafikKruga читает счётчики окна, не меняя накопленный расход на диске.
+func (s *Sluzhba) trafikKruga(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		w.Header().Set("Allow", http.MethodGet)
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+	var t *yadro.Trafik
+	if s.Yadro != nil && s.Yadro.Sost() == yadro.Rabotaet {
+		t, _ = s.Yadro.Trafik()
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	otdat(w, t, nil)
 }
 
 // UchestTrafik — один тик учёта: снять показания ядра, добавить прирост к
