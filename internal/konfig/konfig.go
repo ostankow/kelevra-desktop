@@ -138,7 +138,7 @@ const ClashPoUmolchaniyu = "127.0.0.1:9090"
 // Oshibka*), и связь в этих случаях не поднята вовсе.
 const (
 	// ZametkaVes — туннель поднят: через Kelevra идёт всё.
-	ZametkaVes = "Любая программа идёт через Kelevra."
+	ZametkaVes = "Трафик всех программ идёт через VPN."
 	// ZametkaBezSetevyhPravil — Vybor.BezSetevyhPravil: список правил не
 	// скачался, включён упрощённый режим (весь трафик через VPN, без разбора).
 	ZametkaBezSetevyhPravil = "Список правил не загружен, разбор трафика отключён."

@@ -24,7 +24,7 @@ func pokazatOknoPaneli(ssylka string) {
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
 		AutoFocus: true,
 		WindowOptions: webview2.WindowOptions{
-			Title:  "Kelevra — панель сети",
+			Title:  "Румб ВПН — панель сети",
 			Width:  1200,
 			Height: 820,
 			Center: true,

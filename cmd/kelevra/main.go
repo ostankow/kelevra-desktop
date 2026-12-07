@@ -229,7 +229,7 @@ func main() {
 	// before opening its UI. Restarting an old service does not replace its file.
 	serviceUpdated, upgradeError := obnovitSluzhbuPriRuchnomZapuske(runtime.GOOS, sluzhbaEst, tiho, smenaPID, papka)
 	if upgradeError != nil {
-		skazat("Kelevra не обновлена", upgradeError.Error())
+		skazat("Не удалось обновить «Румб ВПН»", upgradeError.Error())
 		return
 	}
 	// Запись автозапуска — на копию в Program Files, если она там есть
@@ -426,7 +426,7 @@ func adresKopii(papka, putZhurnala string, smenaPID int, posleUstupki bool) (str
 			// прав оно падает на закрытой папке данных (замер 17.10), с
 			// правами — становится вторым хозяином туннеля, как только служба
 			// вернётся. Молча уходить тоже нельзя: человек нажал на значок.
-			umeret(putZhurnala, "служба Kelevra не поднялась", err)
+			umeret(putZhurnala, "служба «Румб ВПН» не поднялась", err)
 		}
 		log.Printf("работаю через службу Windows: %s", adres)
 		if posleUstupki {
@@ -446,7 +446,7 @@ func adresKopii(papka, putZhurnala string, smenaPID int, posleUstupki bool) (str
 	// окна, — и служба умирала вместе с окном.
 	adres, err := podnyatSluzhbuOtdelno(papka)
 	if err != nil {
-		umeret(putZhurnala, "служба Kelevra не поднялась за 20 секунд", err)
+		umeret(putZhurnala, "служба «Румб ВПН» не поднялась за 20 секунд", err)
 	}
 	return adres, false, itogOkna
 }
@@ -855,7 +855,7 @@ func zhdatMetkuSluzhbyDo(papka string, srok time.Duration) (string, error) {
 func postavitSluzhbuIUyti(putZhurnala string) {
 	put, err := os.Executable()
 	if err != nil {
-		umeret(putZhurnala, "Не найден путь к файлу Kelevra", err)
+		umeret(putZhurnala, "Не найден путь к файлу приложения «Румб ВПН»", err)
 	}
 	// Re-check after UAC: another installer may have completed meanwhile.
 	if installedVersion := versiyaFayla(vinsluzhba.PutUstanovlennoy()); installedVersion != "" && obnovlenie.Sravnit(installedVersion, podpiska.Versiya) > 0 {
@@ -865,7 +865,7 @@ func postavitSluzhbuIUyti(putZhurnala string) {
 	log.Printf("ставлю службу Windows из %s", put)
 	if err := vinsluzhba.UstanovitPolnostyu(put); err != nil {
 		log.Printf("служба не установилась: %v", err)
-		skazat("Служба Kelevra не установлена",
+		skazat("Служба «Румб ВПН» не установлена",
 			"Без службы Kelevra подключение невозможно."+
 				"\n\n"+err.Error())
 		os.Exit(1)
@@ -925,7 +925,7 @@ func rabotaSluzhbyWindows(ctx context.Context, papka, putZhurnala string) {
 func rabotaSluzhby(vneshniy context.Context, papka, putZhurnala string, sTreem bool) {
 	s, err := sluzhba.Novaya()
 	if err != nil {
-		umeret(putZhurnala, "Kelevra не смогла подготовить свои файлы", err)
+		umeret(putZhurnala, "«Румб ВПН» не смог подготовить свои файлы", err)
 	}
 	// Штатный уход — отметка для испытания пульта: перезапуск после него не
 	// падение. os.Exit (обновление, авария) отметки не оставляет.
@@ -1173,7 +1173,7 @@ func umeret(putZhurnala, chto string, err error) {
 	if putZhurnala != "" {
 		tekst += "\n\nПодробности записаны в файл:\n" + putZhurnala
 	}
-	skazat("Kelevra не запустилась", tekst)
+	skazat("Не удалось запустить «Румб ВПН»", tekst)
 	os.Exit(1)
 }
 
@@ -1191,11 +1191,11 @@ func lovitPaniku(putZhurnala string, snyatProksi bool) {
 		return
 	}
 	log.Printf("АВАРИЯ: %v\n%s", r, debug.Stack())
-	tekst := fmt.Sprintf("Kelevra аварийно остановилась.\n\n%v", r)
+	tekst := fmt.Sprintf("«Румб ВПН» аварийно остановился.\n\n%v", r)
 	if putZhurnala != "" {
 		tekst += "\n\nПодробности записаны в файл:\n" + putZhurnala
 	}
-	skazat("Kelevra остановилась", tekst)
+	skazat("«Румб ВПН» остановился", tekst)
 	if snyatProksi {
 		// os.Exit минует код после lovitPaniku в main (там же снимается
 		// прокси), а авария ядра оставляет системный прокси включённым точно

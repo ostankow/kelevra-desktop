@@ -28,12 +28,12 @@ var (
 // когда ставить нечего и связь не поднята (служба только поднялась, ядро не
 // запускалось, защита опущена). Имя константы историческое (по ней бьётся
 // metka_obnovleniya_test.go).
-const podskazkaBezObnovleniya = "Kelevra: отключено"
+const podskazkaBezObnovleniya = "Румб ВПН: отключено"
 
 // podskazkaPolnayaZashchita — связь поднята. Слова те же, что у круга в окне
 // (index.html, podpisi: «Подключено») и заметки (konfig.ZametkaVes). Слова
 // «защита» нет нарочно (31.08: непонятно, почему это называется защитой).
-const podskazkaPolnayaZashchita = "Kelevra: подключено, весь трафик идёт через Kelevra"
+const podskazkaPolnayaZashchita = "Румб ВПН: подключено, весь трафик идёт через VPN"
 
 // pometitZashchitu — хук sluzhba.MetkaZashchity: связь подняли или опустили.
 // Зовётся на КАЖДОМ подъёме и опускании: значок не имеет права пережить

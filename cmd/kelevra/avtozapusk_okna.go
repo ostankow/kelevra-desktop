@@ -102,4 +102,4 @@ type oshibkaAvtozapuska string
 
 func (o oshibkaAvtozapuska) Error() string { return string(o) }
 
-const errNeZnayuPut = oshibkaAvtozapuska("не понял, где лежит Kelevra")
+const errNeZnayuPut = oshibkaAvtozapuska("не понял, где установлено приложение «Румб ВПН»")

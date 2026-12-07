@@ -97,7 +97,7 @@ func TestTunnelNePodnyalsyaBezOtkataVProksi(t *testing.T) {
 	if !errors.Is(err, OshibkaTunnelNePodnyalsya) {
 		t.Fatalf("ждали OshibkaTunnelNePodnyalsya, получили %v", err)
 	}
-	if err.Error() != "Не удалось создать сетевое подключение Kelevra." {
+	if err.Error() != "Не удалось создать сетевое подключение «Румб ВПН»." {
 		t.Fatalf("человеку сказано %q", err.Error())
 	}
 	for _, slovo := range []string{"ещё раз", "попробуйте", "браузер"} {
@@ -154,7 +154,7 @@ func TestBezPravYadroNeZapuskaetsya(t *testing.T) {
 	if !errors.Is(err, OshibkaNetPrav) {
 		t.Fatalf("ждали OshibkaNetPrav, получили %v", err)
 	}
-	if err.Error() != "Для работы Kelevra нужны права администратора." {
+	if err.Error() != "Для работы «Румб ВПН» нужны права администратора." {
 		t.Fatalf("человеку сказано %q", err.Error())
 	}
 	if zapuskov != 0 {

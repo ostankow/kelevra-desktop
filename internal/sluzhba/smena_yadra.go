@@ -336,17 +336,17 @@ func (s *Sluzhba) podnyatZashchituPodZamkom(ctx context.Context) error {
 var srokOzhidaniyaSmeny = 90 * time.Second
 
 // OshibkaIdetObnovlenieYadra — подъём не дождался исхода пробы нового ядра.
-var OshibkaIdetObnovlenieYadra = errors.New("Идёт обновление ядра Kelevra. Повторите подключение через минуту.")
+var OshibkaIdetObnovlenieYadra = errors.New("Идёт обновление ядра «Румб ВПН». Повторите подключение через минуту.")
 
 // OshibkaReshenieSmenilos — пока подъём ждал, нажато «Отключить».
 var OshibkaReshenieSmenilos = errors.New("Подключение отменено: связь была отключена.")
 
 // OshibkaRezhimSmenilsya — пока подъём ждал, сменился режим автомата
 // (тумблер или решение автомата); подключением распоряжается он.
-var OshibkaRezhimSmenilsya = errors.New("Подключение отменено: изменён режим работы Kelevra.")
+var OshibkaRezhimSmenilsya = errors.New("Подключение отменено: изменён режим работы «Румб ВПН».")
 
 // OshibkaYadroKachaetsya — ядро уже загружается другим подъёмом.
-var OshibkaYadroKachaetsya = errors.New("Идёт загрузка ядра Kelevra. Повторите подключение через минуту.")
+var OshibkaYadroKachaetsya = errors.New("Идёт загрузка ядра «Румб ВПН». Повторите подключение через минуту.")
 
 // vzyatZamokSmeny ждёт замок замены не дольше srokOzhidaniyaSmeny и не
 // дольше ctx.

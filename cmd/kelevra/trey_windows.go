@@ -246,7 +246,7 @@ func zapustitTrey(vyhod chan<- struct{}) {
 		log.Printf("трей: не собрал имя класса окна: %v", err)
 		return
 	}
-	windowName, _ := syscall.UTF16PtrFromString("Kelevra (служба)")
+	windowName, _ := syscall.UTF16PtrFromString("Румб ВПН (служба)")
 
 	var wndProc func(hwnd, msg, wparam, lparam uintptr) uintptr
 	wndProc = func(hwnd, msg, wparam, lparam uintptr) uintptr {
@@ -419,7 +419,7 @@ func pokazatOblachkoObnovleniya(versiya string) bool {
 	puzyrOplatyPoslednim.Store(false)
 	d.uFlags = nifInfo
 	d.dwInfoFlags = niifInfo
-	kopirovatStrokuUTF16(d.szInfoTitle[:], "Kelevra: доступно обновление")
+	kopirovatStrokuUTF16(d.szInfoTitle[:], "Румб ВПН: доступно обновление")
 	kopirovatStrokuUTF16(d.szInfo[:], fmt.Sprintf(
 		"Вышла версия %s. Нажмите это сообщение, чтобы поставить её.", versiya))
 	r, _, _ := procShellNotifyIconW.Call(uintptr(nimModify), uintptr(unsafe.Pointer(&d)))
@@ -498,8 +498,8 @@ func pokazatOblachkoBedyUstanovki() {
 	puzyrOplatyPoslednim.Store(false)
 	d.uFlags = nifInfo
 	d.dwInfoFlags = niifInfo
-	kopirovatStrokuUTF16(d.szInfoTitle[:], "Kelevra: обновление не поставилось")
-	kopirovatStrokuUTF16(d.szInfo[:], "Откройте Kelevra и нажмите «Проверить обновление», чтобы попробовать снова.")
+	kopirovatStrokuUTF16(d.szInfoTitle[:], "Румб ВПН: обновление не установилось")
+	kopirovatStrokuUTF16(d.szInfo[:], "Откройте «Румб ВПН» и нажмите «Проверить обновление», чтобы попробовать снова.")
 	r, _, _ := procShellNotifyIconW.Call(uintptr(nimModify), uintptr(unsafe.Pointer(&d)))
 	log.Printf("трей: пузырь о неудачной установке -> Shell_NotifyIconW(NIM_MODIFY) = %v", r != 0)
 }
@@ -523,7 +523,7 @@ func pokazatOblachkoOplaty(tekst string) bool {
 	puzyrOplatyPoslednim.Store(true)
 	d.uFlags = nifInfo
 	d.dwInfoFlags = niifInfo
-	kopirovatStrokuUTF16(d.szInfoTitle[:], "Kelevra")
+	kopirovatStrokuUTF16(d.szInfoTitle[:], "Румб ВПН")
 	kopirovatStrokuUTF16(d.szInfo[:], tekst)
 	r, _, _ := procShellNotifyIconW.Call(uintptr(nimModify), uintptr(unsafe.Pointer(&d)))
 	log.Printf("трей: пузырь об оплате -> Shell_NotifyIconW(NIM_MODIFY) = %v", r != 0)

@@ -2315,7 +2315,7 @@ func (s *Sluzhba) avtozapuskRuchka(w http.ResponseWriter, r *http.Request) {
 }
 
 // errAvtozapuskVOkne — ответ ручки автозапуска у службы Windows.
-var errAvtozapuskVOkne = errors.New("автозапуск переключается в окне Kelevra: служба работает от системы и вашу запись автозапуска не видит")
+var errAvtozapuskVOkne = errors.New("автозапуск переключается в окне «Румб ВПН»: служба работает от системы и вашу запись автозапуска не видит")
 
 // avtorezhimRuchka включает или выключает автоматическое переключение
 // защиты по смене сети (дома/не дома) — по образцу avtozapuskRuchka выше.
@@ -2753,7 +2753,7 @@ var (
 	// OshibkaNetPrav — у этой копии нет прав администратора: туннель поднять
 	// нечем. Так бывает, только пока служба Windows не установлена (человек
 	// отказал в запросе прав); окно показывает кнопку «Дать права».
-	OshibkaNetPrav = errors.New("Для работы Kelevra нужны права администратора.")
+	OshibkaNetPrav = errors.New("Для работы «Румб ВПН» нужны права администратора.")
 	// OshibkaAdapterZanyat — сетевое устройство туннеля держит остаток
 	// прошлого подключения, и соседние имена тоже заняты. Повтор не поможет:
 	// устройство освобождает перезагрузка (замер с машины человека 01.09).
@@ -2761,7 +2761,7 @@ var (
 	// OshibkaTunnelNePodnyalsya — ядро не создало туннель по другой причине
 	// (драйвер, отказ системы). Сырой текст ядра остаётся в журнале и под
 	// «подробностями» окна (s.beda), человеку — эта строка.
-	OshibkaTunnelNePodnyalsya = errors.New("Не удалось создать сетевое подключение Kelevra.")
+	OshibkaTunnelNePodnyalsya = errors.New("Не удалось создать сетевое подключение «Румб ВПН».")
 )
 
 // otkazPodyoma — отказ подъёма с двумя лицами: Error() — строка для человека,
@@ -3614,7 +3614,7 @@ func (s *Sluzhba) datPrava(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.PostavitSluzhbuWindows == nil {
-		otdat(w, nil, fmt.Errorf("Служба Kelevra устанавливается только в Windows."))
+		otdat(w, nil, fmt.Errorf("Служба «Румб ВПН» устанавливается только в Windows."))
 		return
 	}
 	log.Printf("«Дать права»: прошу права администратора и ставлю службу Windows")

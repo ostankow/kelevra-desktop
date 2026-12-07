@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
-<title>Kelevra</title>
+<title>Румб ВПН</title>
 <style>
   /* Палитра, шрифты и размеры сняты один в один с телефона (эталон
      дизайн-системы Kelevra): theme/Kelevra.kt — KDark + KDim, theme/Components.kt
@@ -1123,7 +1123,7 @@
        заголовок перекрыт) — но ДВУХ ЗНАЧКОВ на экране больше нет ни при
        каком положении окна. Единственный значок приложения — тот, что в
        .ico, и он один и тот же в трее, на панели задач и в заголовке. -->
-  <span class="imya">Kelevra</span>
+  <span class="imya">Румб ВПН</span>
   <!-- Раньше тут ещё стояло слово статуса («защищено»/«отключено») — то же
        слово, что и в круге ниже (жалоба 24.08: слово «защита» второй раз
        режет глаз). Круг — единственное место, где состояние названо словом;
@@ -1154,7 +1154,7 @@
        так и осталась старой. Закрывается кнопкой и больше не возвращается:
        служба гасит признак первым же опросом состояния. -->
   <div id="posle-obnovleniya" class="karta-rasskaz" hidden>
-    <div class="rasskaz-zagolovok" id="rasskaz-zagolovok">Kelevra обновилась</div>
+    <div class="rasskaz-zagolovok" id="rasskaz-zagolovok">Румб ВПН обновился</div>
     <div class="rasskaz-tekst" id="rasskaz-tekst"></div>
     <button class="tihaya" id="rasskaz-ponyatno">Понятно</button>
   </div>
@@ -1478,7 +1478,7 @@
       <div class="karta karta-nastroyki" id="karta-set">
         <div class="perekl-ryad nastroyki-ryad" id="ryad-avtozapusk" hidden>
           <span class="perekl-tekst">Запускать вместе с Windows
-            <span class="podpis">Kelevra включается при входе в систему.</span>
+            <span class="podpis">Румб ВПН включается при входе в систему.</span>
             <span class="podpis-ustarela" id="podpis-ustarela" hidden></span>
           </span>
           <button class="perekl" id="perekl-avtozapusk" type="button" role="switch" aria-checked="false">
@@ -1645,7 +1645,7 @@ const podpisi = {stoit:"Отключено", podnimaem:"Подключение",
 // Без прав администратора (служба Windows не поставлена, человек отказал в
 // запросе прав) Kelevra не работает вовсе: круг «Не подключено», одна строка
 // и кнопка «Дать права». Текст — тот же, что sluzhba.OshibkaNetPrav.
-const TEKST_NET_PRAV = "Для работы Kelevra нужны права администратора.";
+const TEKST_NET_PRAV = "Для работы «Румб ВПН» нужны права администратора.";
 function bezPrav(s) { return !!s.nuzhny_prava && s.sost !== "rabotaet" && s.sost !== "podnimaem"; }
 
 // Переходное слово на время СВОЕГО запроса: пока /api/otklyuchit в полёте,
@@ -1683,9 +1683,9 @@ function podzagolovok(s) {
   // убрать, остальные привести к официальному тону.
   if (s.sost === "podnimaem" || s.sost === "slomalos") return "";
   // Без прав и после отказа подъёма причина стоит строкой под кругом, а
-  // «трафик идёт вне Kelevra» тут было бы советом выключенному VPN.
+  // «трафик идёт мимо VPN» тут было бы советом выключенному VPN.
   if (bezPrav(s) || s.otkaz) return "";
-  return "трафик идёт вне Kelevra";
+  return "трафик идёт мимо VPN";
 }
 
 // Ядро говорит на языке sing-box, а окно открывает не программист. До сих пор
@@ -1698,7 +1698,7 @@ function podzagolovok(s) {
 const PRIMETY = [
   {kogda: /permission denied|operation not permitted|access is denied|отказано в доступе/i,
    chto: "Windows не дал создать сетевой адаптер",
-   delat: "Для работы Kelevra нужны права администратора."},
+   delat: "Для работы «Румб ВПН» нужны права администратора."},
   // Занятое сетевое устройство — ОТДЕЛЬНАЯ примета, и стоит она раньше сетевой.
   //
   // До 08.09 эта беда попадала под общую примету про сервер, и человек читал
@@ -1732,7 +1732,7 @@ const PRIMETY = [
    delat: "Повторите подключение. " +
           "Если ошибка повторится, отправьте журнал работы из настроек."},
   {kogda: /не запустилось|упало при старте/i,
-   chto: "Kelevra не запустилась",
+   chto: "Не удалось запустить «Румб ВПН»",
    delat: "Повторите подключение. " +
           "Если ошибка повторится, отправьте журнал работы из настроек."},
 ];
@@ -1912,7 +1912,7 @@ function podpisObnovleniya(s) {
     // tychokVObnovlenie → PostavitNaydennoe): служба гасит своё ядро и
     // поднимает смену сама — окну остаётся только сказать человеку, что не
     // молчать, а ждать.
-    if (ustanovkaItog && ustanovkaItog.gotovo) return "Готово, Kelevra перезапускается…";
+    if (ustanovkaItog && ustanovkaItog.gotovo) return "Готово, Румб ВПН перезапускается…";
     return "Доступна версия " + s.novaya_versiya_dostupna + " — нажмите, чтобы поставить";
   }
   if (obnovlenieItog === "idet") return "Проверяем…";
@@ -2028,7 +2028,7 @@ function narisovatDialogObnovleniya() {
   hod.hidden = !(idet || gotovo || beda);
   hod.textContent = idet ? (dolya === null ? (ustanovkaSluzhby ? "Устанавливаем…" : "Загрузка…")
           : "Устанавливаем… " + Math.round(dolya * 100) + "%")
-      : gotovo ? "Готово, Kelevra перезапускается…"
+      : gotovo ? "Готово, Румб ВПН перезапускается…"
       : beda ? "Обновление не установлено" : "";
   // Пока идёт установка, ставить второй раз нечего, а после успеха — некуда:
   // копия уже уходит на перезапуск.
@@ -2306,7 +2306,7 @@ const PODPIS_PANELI = "Люди, устройства, узлы и трафик"
 $("podp-panel").onclick = async () => {
   const podpis = $("podp-panel-podpis"), beda = $("podp-panel-beda");
   if (typeof window.kelevraPanel !== "function") {
-    beda.textContent = "Для открытия панели требуется перезапуск окна Kelevra";
+    beda.textContent = "Для открытия панели требуется перезапуск окна «Румб ВПН»";
     beda.hidden = false;
     return;
   }
@@ -2331,10 +2331,10 @@ function pokazatRasskazObObnovlenii(s) {
   if (!s.posle_obnovleniya) return;
   const karta = $("posle-obnovleniya");
   if (!karta.hidden) return; // уже висит, второй раз не переписываем
-  $("rasskaz-zagolovok").textContent = "Kelevra обновилась до " + s.posle_obnovleniya;
+  $("rasskaz-zagolovok").textContent = "Румб ВПН обновился до " + s.posle_obnovleniya;
   $("rasskaz-tekst").textContent = s.sluzhba_est
-    ? "Kelevra включается вместе с компьютером и работает, даже когда это окно закрыто. Ничего нажимать не нужно."
-    : "Теперь Kelevra включается вместе с компьютером и работает, даже когда это окно закрыто. Система один раз спросит разрешение — согласитесь, и подтверждения больше не понадобятся.";
+    ? "Румб ВПН включается вместе с компьютером и работает, даже когда это окно закрыто. Ничего нажимать не нужно."
+    : "Теперь Румб ВПН включается вместе с компьютером и работает, даже когда это окно закрыто. Система один раз спросит разрешение — согласитесь, и подтверждения больше не понадобятся.";
   karta.hidden = false;
 }
 

@@ -107,7 +107,7 @@ func (y *Yadro) Zagruzit(ctx context.Context) error {
 
 // ErrNetNeOtvergnutoy — все подходящие сборки ядра на этом компьютере уже
 // не запускались. Текст — для человека.
-var ErrNetNeOtvergnutoy = errors.New("Новая сборка ядра Kelevra не запустилась на этом компьютере. Ожидается исправленная сборка.")
+var ErrNetNeOtvergnutoy = errors.New("Новая сборка ядра «Румб ВПН» не запустилась на этом компьютере. Ожидается исправленная сборка.")
 
 // Sborka — один выпуск ядра в релизах: тег и ссылки на архив и его подпись.
 type Sborka struct {

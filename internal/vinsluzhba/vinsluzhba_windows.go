@@ -120,7 +120,7 @@ func Ustanovit(putExe string) error {
 	}
 
 	s, err := m.CreateService(Imya, putExe, mgr.Config{
-		DisplayName: "Kelevra",
+		DisplayName: DisplayName,
 		Description: Opisanie,
 		StartType:   mgr.StartAutomatic,
 	}, Argument)
@@ -190,6 +190,21 @@ func PerenastroitSluzhbu(novyyPut string) error {
 		return fmt.Errorf("не изменить путь службы: %w", err)
 	}
 	return nil
+}
+
+// obnovitDisplayName обновляет подпись уже установленной службы, сохраняя её имя в SCM.
+func obnovitDisplayName() error {
+	s, closeService, err := otkrytDlya(windows.SERVICE_CHANGE_CONFIG)
+	if err != nil {
+		return err
+	}
+	defer closeService()
+	imya, err := windows.UTF16PtrFromString(DisplayName)
+	if err != nil {
+		return err
+	}
+	return windows.ChangeServiceConfig(s, windows.SERVICE_NO_CHANGE, windows.SERVICE_NO_CHANGE,
+		windows.SERVICE_NO_CHANGE, nil, nil, nil, nil, nil, nil, imya)
 }
 
 // Udalit снимает службу с регистрации, предварительно остановив.

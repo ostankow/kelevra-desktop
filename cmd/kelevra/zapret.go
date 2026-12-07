@@ -42,7 +42,7 @@ func derzhatZapret(papka string) {
 func snyatZapretAvariyno(papka string) {
 	itog := snyatZapret(papka, otklyuchitSluzhbu, vinsluzhba.Rabotaet, vinsluzhba.Ostanovit)
 	log.Printf("снятие запрета руками: %s", itog)
-	skazat("Kelevra", itog)
+	skazat("Румб ВПН", itog)
 }
 
 // snyatZapret — порядок аварийного выхода; зависимости — параметрами, чтобы

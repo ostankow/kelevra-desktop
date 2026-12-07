@@ -57,7 +57,7 @@ func proveritObnovlenieSluzhby(osName string, installed, quiet bool, changePID i
 		return fmt.Errorf("Обновление службы с %s до %s не выполнено. Обновление не подтверждено.\n\n%w", old, current, err)
 	}
 	if !d.WaitForVersion() {
-		return fmt.Errorf("Установщик завершился, но служба версии %s ещё не ответила. Старый интерфейс открываться не будет. Запустите Kelevra повторно; если проблема повторится, нужен журнал приложения.", current)
+		return fmt.Errorf("Установщик завершился, но служба версии %s ещё не ответила. Старый интерфейс открываться не будет. Запустите «Румб ВПН» повторно; если проблема повторится, нужен журнал приложения.", current)
 	}
 	return nil
 }

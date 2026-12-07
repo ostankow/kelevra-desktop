@@ -121,7 +121,7 @@ func pokazatOkno(url string) {
 		Debug:     false,
 		AutoFocus: true,
 		WindowOptions: webview2.WindowOptions{
-			Title:  "Kelevra",
+			Title:  titleOkna,
 			Width:  420,
 			Height: 660,
 			Center: true,
@@ -132,9 +132,9 @@ func pokazatOkno(url string) {
 		// что двойной щелчок не сделал ничего. Компонент ставится бесплатно
 		// и в одну кнопку, поэтому говорим прямо, что именно поставить.
 		log.Printf("ОТКАЗ: нет компонента WebView2, окно открыть нечем")
-		skazat("Kelevra не запустилась",
+		skazat("Не удалось запустить «Румб ВПН»",
 			"В этой Windows нет компонента WebView2 — окно приложения рисовать нечем.\n\n"+
-				"Он бесплатный, от Microsoft. Поставьте его отсюда и запустите Kelevra снова:\n"+
+				"Он бесплатный, от Microsoft. Поставьте его отсюда и запустите «Румб ВПН» снова:\n"+
 				gdeWebView2+"\n\n(этот текст можно скопировать целиком: Ctrl+C)")
 		os.Exit(1)
 	}
@@ -284,7 +284,7 @@ func ustanovitZnachokOkna(hwnd syscall.Handle) {
 // webview2.WindowOptions{Title: "Kelevra"} выше в pokazatOkno.
 const (
 	classWebview = "webview"
-	titleOkna    = "Kelevra"
+	titleOkna    = "Румб ВПН"
 	swRestore    = 9 // SW_RESTORE: развернуть, если окно свёрнуто
 )
 
@@ -379,16 +379,18 @@ func naytiOkno() (syscall.Handle, bool) {
 		log.Printf("поиск окна: не собрал имя класса: %v", err)
 		return 0, false
 	}
-	titlePtr, err := syscall.UTF16PtrFromString(titleOkna)
-	if err != nil {
-		log.Printf("поиск окна: не собрал заголовок: %v", err)
-		return 0, false
+	// При обновлении ещё может быть открыто окно предыдущей версии.
+	for _, title := range []string{titleOkna, "Kelevra"} {
+		titlePtr, err := syscall.UTF16PtrFromString(title)
+		if err != nil {
+			continue
+		}
+		hwnd, _, _ := procFindWindowW.Call(uintptr(unsafe.Pointer(classPtr)), uintptr(unsafe.Pointer(titlePtr)))
+		if hwnd != 0 {
+			return syscall.Handle(hwnd), true
+		}
 	}
-	hwndR, _, _ := procFindWindowW.Call(uintptr(unsafe.Pointer(classPtr)), uintptr(unsafe.Pointer(titlePtr)))
-	if hwndR == 0 {
-		return 0, false
-	}
-	return syscall.Handle(hwndR), true
+	return 0, false
 }
 
 // soobshchitOPromahePoiska — та самая строка журнала, по которой 02.09 и

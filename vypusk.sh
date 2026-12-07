@@ -251,7 +251,7 @@ git tag -f "$TEG" && git push -q "https://x-access-token:$GITHUB_TOKEN@github.co
 # «полвыпуска», а поломка прямо у него: 28.08 выгрузка файла отдала пустой ответ,
 # и на GitHub полминуты висела версия 0.6.33 вообще без .exe. Публикуем только
 # после того, как файл лёг и виден снаружи.
-TELO=$(python3 -c 'import json,sys; print(json.dumps({"tag_name":sys.argv[1],"name":"Kelevra "+sys.argv[2],"body":sys.argv[3],"draft":True}))' \
+TELO=$(python3 -c 'import json,sys; print(json.dumps({"tag_name":sys.argv[1],"name":"Румб ВПН "+sys.argv[2],"body":sys.argv[3],"draft":True}))' \
        "$TEG" "$VERSIYA" "$OPISANIE")
 ID=$(api -X POST "https://api.github.com/repos/$REPO/releases" -d "$TELO" \
      | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')

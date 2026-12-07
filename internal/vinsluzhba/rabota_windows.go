@@ -43,6 +43,9 @@ func (o *obrabotchik) Execute(args []string, r <-chan svc.ChangeRequest, s chan<
 	gotovo := make(chan struct{})
 	go func() {
 		defer close(gotovo)
+		if err := obnovitDisplayName(); err != nil {
+			log.Printf("не обновилось отображаемое имя службы: %v", err)
+		}
 		o.rabota(ctx)
 	}()
 

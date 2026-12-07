@@ -173,7 +173,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.versiya.outputs.teg }}
-          name: Kelevra ${{ steps.versiya.outputs.versiya }}
+          name: Румб ВПН ${{ steps.versiya.outputs.versiya }}
           body_path: build/opisanie.md
           files: |
             build/Kelevra.exe
